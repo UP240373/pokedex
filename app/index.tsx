@@ -1,7 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
+  const [result, setResult] = useState<any[]>([]);
+
   useEffect(() => {
     console.log("Entre en pantalla");
     getPokemons();
@@ -15,11 +17,14 @@ export default function Index() {
 
     const data = await response.json();
     console.log(data);
+    setResult(data.results);
   };
 
   return (
     <View>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      {result.map((pokemon) => (
+        <Text key={pokemon.name}>{pokemon.name}</Text>
+      ))}
     </View>
   );
 }
