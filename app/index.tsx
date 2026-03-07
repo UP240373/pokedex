@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { ScrollView } from "react-native";
+import PokemonCard from "../components/PokemonCard";
 
 export default function Index() {
   const [result, setResult] = useState<any[]>([]);
@@ -21,10 +22,10 @@ export default function Index() {
   };
 
   return (
-    <View>
+    <ScrollView>
       {result.map((pokemon) => (
-        <Text key={pokemon.name}>{pokemon.name}</Text>
+        <PokemonCard key={pokemon.name} name={pokemon.name} url={pokemon.url} />
       ))}
-    </View>
+    </ScrollView>
   );
 }
